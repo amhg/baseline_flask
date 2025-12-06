@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Pytest",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-s", "tests"],
+      "justMyCode": false,
+      "console": "integratedTerminal",
+      "subProcess": true,
+      "envFile": "${workspaceFolder}/.env.testing",
+      "env": {
+        "FLASK_SKIP_DOTENV": "1",
+        "FLASK_ENV": "testing",
+        "RUNNING_PYTEST": "1"
+      }
+    }
+  ]
+}

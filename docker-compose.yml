@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-container-two
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: flaskdb
+      MYSQL_USER: flaskuser
+      MYSQL_PASSWORD: flaskpass
+    ports: 
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  flask:
+    build: .
+    container_name: flask-container
+    environment:
+      - FLASK_APP=main.py
+      - FLASK_ENV=development
+      - SQLALCHEMY_DATABASE_URI=mysql+mysqlconnector://flaskuser:flaskpass@mysql/baseline_flask
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql-data:
